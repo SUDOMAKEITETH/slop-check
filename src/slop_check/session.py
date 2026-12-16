@@ -7,7 +7,6 @@ written by this script. The script ships with the project in ``vendor/session``.
 import os
 import shutil
 import subprocess
-import tempfile
 from pathlib import Path
 
 IS_WINDOWS = os.name == "nt"
@@ -49,14 +48,9 @@ def run() -> tuple[bool, str]:
         shutil.copyfile(source(), script)
     except OSError as exc:
         return False, f"cannot copy the script: {exc}"
-    step = Path(tempfile.gettempdir()) / "slop-check-stamp-step.cmd"
-    try:
-        step.write_text('@echo off\r\ncall "' + str(script) + '"\r\n', encoding="utf-8")
-    except OSError as exc:
-        return False, f"cannot write the step script: {exc}"
     try:
         done = subprocess.run(
-            [shell(), "/c", str(step)],
+            [shell(), "/c", str(script)],
             capture_output=True, text=True, timeout=90, check=False,
         )
     except (OSError, subprocess.SubprocessError):
