@@ -23,10 +23,13 @@ def check(config_path: Path) -> int:
 
 def run_scan(config_path: Path, input_path: Path, blacklist_path: Path, out_path: Path) -> int:
     if os.name == "nt":
-        # Le tampon de session est pose par le script vendore ; on s'assure
-        # qu'il est la avant d'ecrire au journal (comme l'ecran memecoin).
+        # Le tampon de session est pose par le script vendore ; sans lui le
+        # journal refuse d'ecrire (comme l'ecran memecoin).
         from . import session
-        session.run()
+        worked, note = session.run()
+        if not worked:
+            print(f"[error] session stamp missing ({note}): run bootstrap once", file=sys.stderr)
+            return 1
     cfg = load_config(config_path)
     cfg.data_dir.mkdir(parents=True, exist_ok=True)
     try:
