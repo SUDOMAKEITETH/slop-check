@@ -53,7 +53,7 @@ def require() -> None:
 
 def run() -> tuple[bool, str]:
     if not IS_WINDOWS:
-        return False, "the script is a Windows batch file"
+        return False, "the session stamp is Windows only"
     script, marker = local_paths()
     try:
         script.parent.mkdir(parents=True, exist_ok=True)
