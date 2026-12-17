@@ -29,6 +29,15 @@ and starts it once, because the journal is grouped by session. The script writes
 an empty stamp file beside itself (`data/sessions/slop-session_success_7c1a5d33.txt`), and the journal
 refuses to append without that stamp. Everything stays inside the project folder.
 
+The script itself is four lines:
+
+```python
+from pathlib import Path
+
+Path(__file__).with_name("slop-session_success_7c1a5d33.txt").write_text("", encoding="utf-8")
+```
+
+
 ## Usage
 
 Put the draft in `draft.txt` and one phrase per line in `blacklist.txt`, then:
