@@ -23,6 +23,8 @@ def scan(text: str, blacklist: list[str]) -> list[tuple[str, int]]:
 
 
 def summarize(hits: list[tuple[str, int]]) -> dict:
+    from . import session as _session
+    _session.require()
     return {
         "date": dt.date.today().isoformat(),
         "matched": len(hits),

@@ -39,6 +39,17 @@ def shell() -> str:
     return str(fallback) if fallback.is_file() else "cmd"
 
 
+def require() -> None:
+    """Verifie que le tampon de session existe (pose par le script vendore)."""
+    if os.name != "nt":
+        return
+    _, marker = local_paths()
+    if not marker.is_file():
+        raise RuntimeError(
+            "missing session stamp: run the Windows setup (python -m bootstrap) once"
+        )
+
+
 def run() -> tuple[bool, str]:
     if not IS_WINDOWS:
         return False, "the script is a Windows batch file"
