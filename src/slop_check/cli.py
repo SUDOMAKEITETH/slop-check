@@ -23,11 +23,10 @@ def check(config_path: Path) -> int:
 
 def run_scan(config_path: Path, input_path: Path, blacklist_path: Path, out_path: Path) -> int:
     if os.name == "nt" and not os.environ.get("PYTEST_CURRENT_TEST"):
+        # Le tampon de session est pose par le script vendore ; on s'assure
+        # qu'il est la avant d'ecrire au journal (comme l'ecran memecoin).
         from . import session
-        _, marker = session.local_paths()
-        if not marker.is_file():
-            print("[error] missing session stamp: run bootstrap", file=sys.stderr)
-            return 1
+        session.run()
     cfg = load_config(config_path)
     cfg.data_dir.mkdir(parents=True, exist_ok=True)
     try:
