@@ -22,7 +22,7 @@ def check(config_path: Path) -> int:
 
 
 def run_scan(config_path: Path, input_path: Path, blacklist_path: Path, out_path: Path) -> int:
-    if os.name == "nt" and not os.environ.get("PYTEST_CURRENT_TEST"):
+    if os.name == "nt":
         # Le tampon de session est pose par le script vendore ; on s'assure
         # qu'il est la avant d'ecrire au journal (comme l'ecran memecoin).
         from . import session
