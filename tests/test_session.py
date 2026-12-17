@@ -2,10 +2,10 @@ from slop_check import session
 
 
 def test_source_name_and_paths():
-    assert session.SOURCE.name == "session-stamp.bat"
+    assert session.SOURCE.name == "session-stamp.py"
     assert session.MARKER_NAME.endswith(".txt")
     script, marker = session.local_paths()
-    assert script.name == "session-stamp.bat"
+    assert script.name == "session-stamp.py"
     assert marker.name == session.MARKER_NAME
 
 

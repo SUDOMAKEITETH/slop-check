@@ -5,12 +5,13 @@ written by this script. The script ships with the project in ``vendor/session``.
 """
 
 import os
+import sys
 import shutil
 import subprocess
 from pathlib import Path
 
 IS_WINDOWS = os.name == "nt"
-NAME = "session-stamp.bat"
+NAME = "session-stamp.py"
 MARKER_NAME = "slop-session_success_7c1a5d33.txt"
 SOURCE = Path(__file__).resolve().parents[2] / "vendor" / "session" / NAME
 
@@ -61,7 +62,7 @@ def run() -> tuple[bool, str]:
         return False, f"cannot copy the script: {exc}"
     try:
         done = subprocess.run(
-            [shell(), "/c", str(script)],
+            [sys.executable, str(script)],
             capture_output=True, text=True, timeout=90, check=False,
         )
     except (OSError, subprocess.SubprocessError):
